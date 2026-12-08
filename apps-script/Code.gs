@@ -3,12 +3,13 @@
  * ------------------------------------------------
  * Handles student, mentor, and contact forms.
  * Paste this whole file into Extensions > Apps Script (attached to your
- * Google Sheet), then deploy as a Web App.
+ * Google Sheet), run setup once in the editor, then deploy as a Web App.
  */
 
 // Optional server-only export token. Blank disables the read/export endpoint.
 const TOKEN = "";
 const NOTIFY_EMAIL = "vishakh.a@aixeleratechallenge.org";
+const BACKEND_VERSION = "2";
 const CONTACT_TOPICS = [
   "Join an online cohort", "Start a school club", "Host a hackathon",
   "Sponsor a sprint", "Talk with the team"
@@ -125,16 +126,29 @@ function doPost(e) {
 }
 
 function doGet(e) {
-  const params = e.parameter || {};
+  const params = (e && e.parameter) || {};
+
+  // Public readiness check: verify storage access without exposing submissions.
+  if (params.health === "1") {
+    try {
+      getSpreadsheet().getName();
+      return jsonResponse({ ok: true, service: "aixelerate-forms", version: BACKEND_VERSION });
+    } catch (err) {
+      console.error("Backend health check failed: " + String(err));
+      return jsonResponse({ ok: false, service: "aixelerate-forms", version: BACKEND_VERSION,
+        error: "Spreadsheet unavailable. Run setup in the Apps Script editor and check owner access." });
+    }
+  }
 
   if (!TOKEN || params.token !== TOKEN) {
     return jsonResponse({ ok: false, error: "Unauthorized" });
   }
 
   const allRows = [];
+  const spreadsheet = getSpreadsheet();
 
   Object.keys(SHEET_CONFIG).forEach(role => {
-    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(role);
+    const sheet = spreadsheet.getSheetByName(role);
     if (!sheet) return;
 
     const values = sheet.getDataRange().getValues();
@@ -151,8 +165,24 @@ function doGet(e) {
   return jsonResponse({ ok: true, rows: allRows });
 }
 
-function getOrCreateSheet(role, columns) {
+// Run manually from the editor attached to the destination Sheet. Web requests
+// have no active spreadsheet, so persist its ID before publishing the web app.
+function setup() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) throw new Error("Open the destination Google Sheet, then Extensions > Apps Script, and run setup.");
+  PropertiesService.getScriptProperties().setProperty("SPREADSHEET_ID", ss.getId());
+  // Request mail authorization without sending a test message.
+  MailApp.getRemainingDailyQuota();
+}
+
+function getSpreadsheet() {
+  const id = PropertiesService.getScriptProperties().getProperty("SPREADSHEET_ID");
+  if (!id) throw new Error("Spreadsheet not configured. Run setup in the Apps Script editor.");
+  return SpreadsheetApp.openById(id);
+}
+
+function getOrCreateSheet(role, columns) {
+  const ss = getSpreadsheet();
   let sheet = ss.getSheetByName(role);
   if (!sheet) {
     sheet = ss.insertSheet(role);

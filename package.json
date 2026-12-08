@@ -4,6 +4,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "test": "node --test apps-script/*.test.mjs",
+    "check:backend": "node apps-script/check-backend.mjs",
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",

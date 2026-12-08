@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import CTA from '../components/CTA.astro';
 import SnailMark from '../components/SnailMark.astro';
-import { site, stats } from '../data/site.js';
+import { stats } from '../data/site.js';
 
 const moves = [
   { title:'Frame the problem', note:'Cut the idea until it can move.', image:'/images/aix3.jpg' },
@@ -57,13 +57,13 @@ const pathways = [
 ];
 ---
 
-<Base title={site.name} description={site.tagline} transparentNav>
+<Base title="High School AI Hackathons & Learning" description="Learn AI through hands-on coding, mentorship, and high school hackathons with AIXelerate Challenge. Explore build sprints, school clubs, and student opportunities." transparentNav>
   <Hero />
 
   <section class="craft" id="studio" aria-labelledby="craft-title" data-craft>
     <div class="craft__pin">
       <div class="craft__intro shell">
-        <h2 class="craft__statement" id="craft-title">We give high school students the room, people, and deadline to turn an AI idea into something another person can actually use.</h2>
+        <h2 class="craft__statement" id="craft-title">Learn AI by building. We give high school students the room, mentors, and deadline to turn an idea into something another person can actually use.</h2>
       </div>
       <div class="craft__stage">
         <div class="craft__labels">
@@ -163,7 +163,7 @@ const pathways = [
         </article>
       ))}
     </div>
-    <p class="network__contact shell reveal">Have a different idea? <a href="/contact?topic=general">Talk directly with the team ↗</a></p>
+    <p class="network__contact shell reveal">Looking for your first project? <a href="/student-opportunities">Explore AI and coding opportunities for high school students ↗</a></p>
   </section>
 
   <section class="proof section" aria-labelledby="proof-title">

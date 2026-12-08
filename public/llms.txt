@@ -1,0 +1,29 @@
+# AIXelerate Challenge
+
+> AIXelerate Challenge provides AI education and build experiences for high school students, with mentorship, teamwork, working prototypes, and responsible use of technology.
+
+Base URL: https://aixeleratechallenge.org/
+
+Programs welcome beginners as well as students with coding experience. Students can apply to participate, professionals can apply to mentor, and organizations can contact the team about sponsorship. The team works to make participation as affordable as possible; consult the website for current costs and event details.
+
+## Organization
+
+- [Home](https://aixeleratechallenge.org/): Overview of AIXelerate Challenge and its AI summit for high school students.
+- [Mission](https://aixeleratechallenge.org/mission): Access to technology education, mentorship, and responsible AI development.
+- [About](https://aixeleratechallenge.org/about): How the organization operates, its principles, and frequently asked questions about participation, costs, and project ownership.
+
+## Events and participation
+
+- [Events](https://aixeleratechallenge.org/events): Event announcements and past build sprint recaps. Check this page for current event details.
+- [Apply](https://aixeleratechallenge.org/apply): Student and mentor application forms.
+- [Contact](https://aixeleratechallenge.org/contact): Contact the team about participation, partnerships, or sponsorship.
+
+## Youth safety
+
+- [Youth safety and safeguarding policy](https://aixeleratechallenge.org/safety): Published policy text and its current reporting-contact limitations. Reporting contact details are pending; consult the notice on this page.
+- [Safeguarding policy PDF](https://aixeleratechallenge.org/documents/aixelerate-youth-safety-safeguarding-policy.pdf): Downloadable version of the published policy.
+
+## Optional
+
+- [Sitemap](https://aixeleratechallenge.org/sitemap-index.xml): Index of the site's sitemaps.
+- [Crawler access](https://aixeleratechallenge.org/robots.txt): Crawler directives and sitemap location.

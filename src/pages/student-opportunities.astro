@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CTA from '../components/CTA.astro';
+---
+
+<Base
+  title="High School AI & Coding Opportunities"
+  description="Explore high school AI hackathons, coding projects, and mentorship with AIXelerate. Find participation details for students searching in Washington and Oregon."
+>
+  <PageHeader
+    eyebrow="Student opportunities"
+    lines={['AI & coding', 'opportunities for <em>students</em>.']}
+    lead="Explore AI and coding opportunities for high school students, from a one-day build sprint to starting a club at your school. You can begin without prior AI or coding experience."
+  />
+
+  <section class="section" aria-labelledby="hackathons-title">
+    <div class="shell shell--narrow">
+      <SectionHead index="01" eyebrow="Hackathons" title="High school hackathons near <em>Washington & Oregon</em>." id="hackathons-title" />
+      <div class="prose">
+        <p>If you are searching for a hackathon for high schoolers in Washington or Oregon, start by checking the event location, eligibility, cost, and schedule. AIXelerate's next AI summit is scheduled for Saturday, January 16, 2027, with a build session, mentor feedback, judging, and project demos.</p>
+        <p>The summit city and venue are not yet listed on this site. Before planning a trip from Washington or Oregon, contact the organizers to confirm where the event will take place and whether the arrangements work for you.</p>
+        <p><a href="/events">See AIXelerate hackathon and build sprint details</a> or <a href="/contact">ask the team about location and participation</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="learn-title">
+    <div class="shell shell--narrow">
+      <SectionHead index="02" eyebrow="AI learning" title="An organization helping students <em>learn AI</em>." id="learn-title" />
+      <div class="prose">
+        <p>AIXelerate Challenge is a volunteer-run organization helping high school students learn through hands-on AI projects. Students work with a team to identify a problem, build a prototype, test its impact, and explain what they made.</p>
+        <p>Beginners and experienced coders can take part. Mentors help teams think through engineering, product design, and responsible AI, including privacy, fairness, and safety.</p>
+        <p><a href="/mission">Read about our approach to student AI education</a> and <a href="/about">find answers about teams, costs, and project ownership</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="coding-title">
+    <div class="shell shell--narrow">
+      <SectionHead index="03" eyebrow="Ways to get involved" title="Coding opportunities for <em>high schoolers</em>." id="coding-title" />
+      <div class="prose">
+        <h3>Join a build sprint</h3>
+        <p>Build a working AI prototype with peers, get mentor feedback, and practice presenting your project. <a href="/apply?role=student">Apply as a student for the next sprint</a>. Entry details will be shared with applicants; check costs before committing.</p>
+        <h3>Start a school club</h3>
+        <p>Bring students together to code and build AI projects at your school. <a href="/contact?topic=club">Ask about starting an AIXelerate club</a> and getting help with the format and build rhythm.</p>
+        <h3>Help host a local hackathon</h3>
+        <p>Interested in bringing a build sprint to your community? <a href="/contact?topic=host">Contact AIXelerate about hosting</a> with its playbook and support.</p>
+        <h3>Register interest in online learning</h3>
+        <p>Guided online cohorts are in development for students who cannot attend in person. <a href="/contact?topic=cohort">Join the online cohort interest list</a> for updates on when they launch.</p>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>
+
+<style>
+  .section--rule{ border-block-start:1px solid var(--rule-faint); }
+  .prose h3{ margin-block-start:var(--s-6); color:var(--ink-100); font-family:var(--font-display); font-size:var(--t-h3); }
+</style>

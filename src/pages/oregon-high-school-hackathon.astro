@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CTA from '../components/CTA.astro';
+---
+
+<Base title="Oregon High School AI Hackathon" description="AIXelerate January Build Sprint: a high school AI hackathon planned for Portland, Oregon, on January 16, 2027. Beginners welcome. Venue to be announced.">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://aixeleratechallenge.org/' },
+      { '@type': 'ListItem', position: 2, name: 'Events', item: 'https://aixeleratechallenge.org/events' },
+      { '@type': 'ListItem', position: 3, name: 'AIXelerate January Build Sprint', item: 'https://aixeleratechallenge.org/oregon-high-school-hackathon' },
+    ],
+  })} />
+  <PageHeader
+    eyebrow="AIXelerate January Build Sprint / January 16, 2027"
+    lines={['Oregon high school', 'AI <em>hackathon</em>.']}
+    lead="The AIXelerate January Build Sprint is a 10-hour AI hackathon for high school students, planned for Portland, Oregon, on Saturday, January 16, 2027. Also called AIXelerate Summit 2027, the event welcomes beginners and experienced coders. Applications are open. Venue to be announced."
+  />
+
+  <section class="section" aria-labelledby="details-title">
+    <div class="shell shell--narrow">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/events">Events</a> / <span aria-current="page">January Build Sprint</span></nav>
+      <SectionHead index="01" eyebrow="At a glance" title="Your next <em>build day</em>." id="details-title" />
+      <dl class="details">
+        <div><dt>Date</dt><dd><time datetime="2027-01-16">Saturday, January 16, 2027</time></dd></div>
+        <div><dt>Who can apply</dt><dd>High school students, including beginners with no prior AI or coding background.</dd></div>
+        <div><dt>Format</dt><dd>A 10-hour summit with team building, AI project development, mentor feedback, judging, and demos.</dd></div>
+        <div><dt>Planned location</dt><dd>Portland, Oregon. Venue to be announced. <a href="/contact">Contact the team for location updates</a>.</dd></div>
+        <div><dt>Entry cost</dt><dd>Entry details will be shared with applicants. The team is fundraising to make the experience as affordable as possible.</dd></div>
+        <div><dt>Registration</dt><dd><a href="/apply?role=student">Student applications are open</a>. Professionals can <a href="/apply?role=mentor">apply to mentor a team</a>.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="schedule-title">
+    <div class="shell shell--narrow">
+      <SectionHead index="02" eyebrow="The schedule" title="From an idea to a <em>demo</em>." id="schedule-title" />
+      <dl class="details">
+        <div><dt>10 AM</dt><dd>Opening ceremony, summit overview, and team formation.</dd></div>
+        <div><dt>11 AM</dt><dd>Build session: prototype an AI project, work with mentors, test, and iterate.</dd></div>
+        <div><dt>4 PM</dt><dd>Judging: demonstrate the project and explain the problem, impact, and trade-offs.</dd></div>
+        <div><dt>6:20 PM</dt><dd>Awards ceremony and community celebration.</dd></div>
+      </dl>
+      <p class="note">Confirm the time zone and final schedule with the team before making travel plans.</p>
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="questions-title">
+    <div class="shell shell--narrow">
+      <SectionHead index="03" eyebrow="Before you apply" title="Questions about <em>taking part</em>." id="questions-title" />
+      <div class="prose">
+        <h3>Do I need coding experience or a team?</h3>
+        <p>No prior AI or coding background is required. You can apply without a team; team formation is part of the summit.</p>
+        <h3>Is this an AI hackathon near Portland, Oregon?</h3>
+        <p>Yes, the January Build Sprint is planned for Portland, Oregon. The final venue is to be announced. Students in Oregon, Washington, and the wider Pacific Northwest can <a href="/contact">contact the team for location updates</a>.</p>
+        <h3>What will I build at the January Build Sprint?</h3>
+        <p>Work with a team to identify a real problem, build an AI-powered prototype, test its impact, and present a demo. Mentor feedback covers engineering, design, privacy, fairness, and safety.</p>
+        <h3>What are the prizes, and who are the judges?</h3>
+        <p>Prize categories, award amounts, and the names of mentors and judges are not yet published on this site. The $5,000+ fundraising goal is a funding target for the experience, not an announced prize pool.</p>
+        <h3>What happened at the previous event?</h3>
+        <p><a href="/events">Read the July 2026 Build Sprint recap and view event photos</a>. That event's participation figures and student AI credits describe the past sprint; they are not promises for the January summit.</p>
+        <h3>Where can parents review safety information?</h3>
+        <p><a href="/safety">Read the youth safety and safeguarding policy</a>, including its current notice about pending reporting contact details.</p>
+      </div>
+      <p class="note">Planning reference: <a href="https://www.sponsormyevent.com/aixelerate-summit-2027-portland">AIXelerate Summit 2027 sponsor listing</a>. The listing describes venue discussions; a final venue has not been announced here.</p>
+    </div>
+  </section>
+  <CTA />
+</Base>
+
+<style>
+  .section--rule{ border-block-start:1px solid var(--rule-faint); }
+  .details > div{ padding-block:var(--s-4); border-block-start:1px solid var(--rule-faint); }
+  .details dt,.prose h3{ color:var(--ink-100); font-family:var(--font-display); font-size:var(--t-h3); }
+  .details dd{ margin-block-start:var(--s-2); color:var(--ink-300); }
+  .prose h3{ margin-block-start:var(--s-6); }
+  .note{ margin-block-start:var(--s-4); color:var(--ink-300); }
+</style>

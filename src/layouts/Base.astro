@@ -42,11 +42,16 @@ const canonical = new URL(canonicalPath, Astro.site ?? 'https://aixeleratechalle
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context':'https://schema.org',
     '@type':'EducationalOrganization',
+    '@id':'https://aixeleratechallenge.org/#organization',
     name:site.name,
+    alternateName:'AIXelerate',
     url:'https://aixeleratechallenge.org',
-    description:site.tagline,
+    email:site.email,
+    logo:'https://aixeleratechallenge.org/images/mark.svg',
+    description:'AI education and hands-on build experiences for high school students, with mentorship, teamwork, and responsible use of technology.',
     sponsor:{ '@type':'NGO', name:'The Hack Foundation (d.b.a. Hack Club)', identifier:'81-2908499' },
   })} />
+  <slot name="head" />
 </head>
 <body class:list={{ 'has-stage-nav': transparentNav }}>
   <a class="skip-link" href="#main">Skip to content</a>

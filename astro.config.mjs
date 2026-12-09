@@ -12,5 +12,6 @@ export default defineConfig({
     // The old site shipped events.html and previous-events.html as
     // near-identical duplicates. One canonical page now; the other redirects.
     '/previous-events': '/events',
+    '/january-2027-ai-summit': '/oregon-high-school-hackathon',
   },
 });

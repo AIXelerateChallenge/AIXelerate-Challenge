@@ -8,7 +8,7 @@
  */
 
 export const WEB_APP_URL =
-  'https://script.google.com/macros/s/AKfycbynQ2t5cI1YZvvZTwElpPIVBpSSQZWAhuDQhuglAOrvoD2kMPCzNOMCUl87OsKgQY-TDA/exec';
+  'https://script.google.com/macros/s/AKfycbxGeiY3oio1dqWVG3a2O1O5C_xKkMgeXOfUozNyLKmy4wwY2D1sCyxRnKlkxu8oWL9Z/exec';
 
 export const contactTopics = {
   cohort:'Join an online cohort',

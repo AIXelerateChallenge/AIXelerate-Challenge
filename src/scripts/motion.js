@@ -268,6 +268,8 @@ function initAccordions() {
       });
     });
 
+    root.classList.add('is-enhanced');
+
     // Open the first item so the page never presents as empty.
     const first = items[0]?.querySelector('[data-accordion-trigger]');
     if (first) {
@@ -280,9 +282,11 @@ function initAccordions() {
 /* ------------------------------------------------------------------ *
  * Boot.
  * ------------------------------------------------------------------ */
-initNav();
-initHeroCollage();
-initHeroExit();
-initReveal();
-initHeadlines();
-initAccordions();
+// A failed decorative effect must not prevent navigation or reading controls.
+for (const initialize of [initNav, initHeroCollage, initHeroExit, initReveal, initHeadlines, initAccordions]) {
+  try {
+    initialize();
+  } catch (error) {
+    console.error(`Could not initialize ${initialize.name}`, error);
+  }
+}

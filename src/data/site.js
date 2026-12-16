@@ -7,7 +7,7 @@
 export const site = {
   name: 'AIXelerate Challenge',
   tagline:
-    'A 10-hour AI summit for high schoolers who would rather ship an idea than perfect a prompt.',
+    'AI build sprints and project-based learning for high school students. Find your people and build something useful.',
   email: 'vishakh.a@aixeleratechallenge.org',
 };
 
@@ -15,6 +15,7 @@ export const nav = [
   { href: '/mission', label: 'Mission' },
   { href: '/about',   label: 'About' },
   { href: '/events',  label: 'Events' },
+  { href: '/learn-ai', label: 'Learn AI' },
 ];
 
 export const cta = {

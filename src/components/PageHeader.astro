@@ -10,7 +10,7 @@ const { eyebrow, lines, lead } = Astro.props;
   <div class="opener__inner shell">
     <p class="opener__eyebrow">AIX / {eyebrow}</p>
     <h1 class="opener__title" data-lines>
-      {lines.map((line) => <span set:html={line} />)}
+      {lines.map((line, index) => <><span set:html={line} />{index < lines.length - 1 ? ' ' : null}</>)}
     </h1>
     <div class="opener__foot">
       <p>{lead}</p>

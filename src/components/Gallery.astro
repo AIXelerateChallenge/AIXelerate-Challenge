@@ -12,6 +12,7 @@
  * else this degrades to a native scroll-snap strip, which is genuinely
  * better on touch anyway.
  */
+import EventPhoto from './EventPhoto.astro';
 interface Props { items: { src: string; alt: string }[]; label: string }
 const { items, label } = Astro.props;
 ---
@@ -19,14 +20,13 @@ const { items, label } = Astro.props;
   <div class="gal__track" data-gallery-track>
     {items.map((item, i) => (
       <figure class="gal__item">
-        <img
+        <EventPhoto
           src={item.src}
           alt={item.alt}
-          width="800" height="1000"
           loading={i === 0 ? 'eager' : 'lazy'}
-          decoding="async"
+          sizes="(min-width: 900px) 420px, (min-width: 460px) 340px, 74vw"
         />
-        <figcaption class="gal__cap label">{String(i + 1).padStart(2, '0')}</figcaption>
+        <figcaption class="gal__cap label">{item.alt}</figcaption>
       </figure>
     ))}
   </div>
@@ -65,14 +65,14 @@ const { items, label } = Astro.props;
     scroll-snap-align:center;
   }
 
-  .gal__item img{
+  .gal__item :global(img){
     inline-size:100%; block-size:100%;
     object-fit:cover;
     filter:saturate(1) contrast(1.02);
     transition:filter var(--d-slow) var(--e-out),
                transform var(--d-slow) var(--e-out);
   }
-  .gal__item:hover img{
+  .gal__item:hover :global(img){
     filter:saturate(1.08) contrast(1.02);
     transform:scale(1.035);
   }
@@ -86,6 +86,8 @@ const { items, label } = Astro.props;
     background:var(--brand-cream);
     backdrop-filter:blur(6px);
     color:var(--signal-100);
+    max-width:calc(100% - 2 * var(--s-4));
+    font-size:.7rem; line-height:1.45;
   }
 
   /* When ScrollTrigger takes over, the container stops being a scroller

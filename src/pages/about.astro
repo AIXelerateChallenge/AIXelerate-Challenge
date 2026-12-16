@@ -14,7 +14,7 @@ const principles = [
   {
     n: '01',
     k: 'Access',
-    v: 'Affordable access, no experience floor, and a structure that works whether this is your first hackathon or your sixth. If a laptop is the blocker, tell us and we will sort it.',
+    v: 'Affordable access, no experience floor, and a structure that works whether this is your first hackathon or your sixth. If equipment is a barrier, contact the team to discuss what support may be available.',
   },
   {
     n: '02',
@@ -36,11 +36,11 @@ const principles = [
 const faqs = [
   {
     q: 'Do I need a team before I apply?',
-    a: 'No. Roughly half of each cohort arrives alone. Team formation is a scheduled part of Saturday morning, and we match on problem interest rather than skill level.',
+    a: 'No. You can apply individually. Team formation is part of the summit, so you do not need a pre-formed team to get started.',
   },
   {
     q: 'I have never trained a model. Is this for me?',
-    a: 'Yes. A meaningful share of past participants had written no Python before the sprint. Mentor rotations and starter material are pitched at that level, and judging weighs the thinking as heavily as the implementation.',
+    a: 'Yes. Beginners with no prior AI or coding background can apply. The build sprint includes mentor feedback as you frame a problem, make a prototype, and explain your work.',
   },
   {
     q: 'What does it cost?',
@@ -99,37 +99,18 @@ const faqs = [
         id="faq-title"
       />
 
-      <div class="faq" data-accordion>
-        {faqs.map((f, i) => (
-          <div class="faq__item" data-accordion-item>
-            <h3 class="faq__h">
-              <button
-                class="faq__trigger"
-                type="button"
-                aria-expanded="false"
-                aria-controls={`faq-panel-${i}`}
-                id={`faq-trigger-${i}`}
-                data-accordion-trigger
-              >
-                <span class="faq__q">{f.q}</span>
-                <span class="faq__icon" aria-hidden="true"></span>
-              </button>
-            </h3>
-            <div
-              class="faq__panel acc__panel"
-              id={`faq-panel-${i}`}
-              role="region"
-              aria-labelledby={`faq-trigger-${i}`}
-              data-accordion-panel
-            >
-              <div><p class="faq__a">{f.a}</p></div>
-            </div>
-          </div>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details class="faq__item">
+            <summary class="faq__trigger"><span class="faq__q">{f.q}</span></summary>
+            <p class="faq__a">{f.a}</p>
+          </details>
         ))}
       </div>
     </div>
   </section>
 
+  <section class="section section--rule"><div class="shell shell--narrow prose"><h2>Choose your next step</h2><p><a href="/online-ai-cohorts">Explore the planned online cohorts</a>, <a href="/learn-ai">start learning AI</a>, or <a href="/oregon-high-school-hackathon">see the Oregon build sprint details</a>.</p></div></section>
   <CTA />
 </Base>
 
@@ -183,21 +164,11 @@ const faqs = [
   .faq__trigger:hover .faq__q{ color:var(--signal-100); }
 
   /* A plus that becomes a minus — the only rotation on the page. */
-  .faq__icon{
-    position:relative;
-    flex:none;
-    inline-size:18px; block-size:18px;
-  }
-  .faq__icon::before,
-  .faq__icon::after{
-    content:'';
-    position:absolute; inset-block-start:50%; inset-inline-start:0;
-    inline-size:100%; block-size:1.5px;
-    background:var(--signal-200);
-    transition:transform var(--d-base) var(--e-out);
-  }
-  .faq__icon::after{ transform:rotate(90deg); }
-  [data-accordion-item].is-open .faq__icon::after{ transform:rotate(0deg); }
+  .faq__trigger{ cursor:pointer; list-style:none; }
+  .faq__trigger::-webkit-details-marker{ display:none; }
+  .faq__trigger::after{ content:'+'; flex:none; font-size:1.6rem; }
+  details[open] > .faq__trigger::after{ content:'−'; }
+  .faq__trigger:focus-visible{ outline:2px solid var(--signal-100); outline-offset:4px; }
 
   .faq__a{
     padding-block-end:var(--s-5);

@@ -15,14 +15,15 @@ const ticker = ['Problem first','Build early','Test impact','Ship Saturday','$5K
       <p>{site.tagline}</p>
       <span>Accessible / Responsible / Built by students</span>
     </div>
-    <nav class="foot__col" aria-label="Explore"><p>Explore</p><ul><li><a href="/">Home</a></li>{nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}<li><a href="/student-opportunities">Student opportunities</a></li><li><a href="/oregon-high-school-hackathon">Oregon January Build Sprint</a></li></ul></nav>
-    <nav class="foot__col" aria-label="Take part"><p>Take part</p><ul><li><a href={cta.student.href}>Student application</a></li><li><a href={cta.mentor.href}>Mentor application</a></li><li><a href={links.sponsor.href}>{links.sponsor.label}</a></li><li><a href="/contact">Contact the team</a></li></ul></nav>
+    <nav class="foot__col" aria-label="Explore"><p>Explore</p><ul><li><a href="/">Home</a></li>{nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}<li><a href="/student-opportunities">Student opportunities</a></li><li><a href="/oregon-high-school-hackathon">Oregon January Build Sprint</a></li><li><a href="/online-ai-cohorts">Online AI cohorts · in development</a></li><li><a href="/pacific-northwest-high-school-hackathons">Pacific Northwest hackathon guide</a></li></ul></nav>
+    <nav class="foot__col" aria-label="Take part"><p>Take part</p><ul><li><a href={cta.student.href}>Student application</a></li><li><a href={cta.mentor.href}>Mentor application</a></li><li><a href="/start-an-ai-club">Start an AI club</a></li><li><a href={links.sponsor.href}>{links.sponsor.label}</a></li><li><a href="/contact">Contact the team</a></li></ul></nav>
   </div>
   <div class="foot__legal shell">
     <img src="/images/hcb-icon-dark.png" alt="Hack Club Bank" width="34" height="34" loading="lazy" />
     <p>{site.name} is fiscally sponsored by {fiscal.sponsorName}, a 501(c)(3) nonprofit (EIN: {fiscal.ein}). Fiscal sponsorship does not imply endorsement, partnership, or direct funding from Hack Club or HCB.</p>
   </div>
   <div class="foot__base shell"><p>© {year} AIXelerate Challenge</p><a href={links.safeguarding.href}>{links.safeguarding.label}</a><p>Built to make access less theoretical.</p></div>
+  <p class="foot__credit shell">Created mostly by Aadi Gupta</p>
 </footer>
 
 <style>
@@ -47,6 +48,7 @@ const ticker = ['Problem first','Build early','Test impact','Ship Saturday','$5K
   .foot__legal img{ border-radius:7px; opacity:.7; }
   .foot__base{ min-height:70px; display:flex; align-items:center; justify-content:space-between; gap:1rem; border-top:1px solid var(--rule-faint); color:var(--ink-400); font-family:var(--font-mono); font-size:.72rem; }
   .foot__base > a{ display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:.2em; }
+  .foot__credit{ padding-block:0 1.4rem; color:var(--ink-400); opacity:.55; font-family:var(--font-mono); font-size:.68rem; letter-spacing:.07em; text-transform:uppercase; text-align:center; }
   @media (max-width:760px){ .foot__main{ grid-template-columns:1fr 1fr; } .foot__brand{ grid-column:1 / -1; } }
   @media (max-width:480px){ .foot__main{ grid-template-columns:1fr; } .foot__brand{ grid-column:auto; } .foot__legal{ grid-template-columns:1fr; } .foot__base{ align-items:flex-start; flex-direction:column; justify-content:center; } }
   @media (prefers-reduced-motion:reduce){ .foot__ticker > div{ animation:none; } }

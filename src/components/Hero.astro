@@ -1,6 +1,7 @@
 ---
 import { cta } from '../data/site.js';
 import SnailMark from './SnailMark.astro';
+import EventPhoto from './EventPhoto.astro';
 
 const tiles = [
   { src:'/images/aix3.jpg', cls:'t1' },
@@ -20,12 +21,13 @@ const tiles = [
 <section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="hero__corners" aria-hidden="true"></div>
   <div class="hero__stage" data-hero-stage>
-    <div class="hero__word hero__word--a"><h1 id="hero-title" aria-label="AIXelerate Challenge">AI</h1><p class="hero__subtitle">Challenge</p></div>
+    <h1 id="hero-title" class="visually-hidden">AIXelerate Challenge: AI hackathons and learning for high school students</h1>
+    <div class="hero__word hero__word--a" aria-hidden="true"><span>AI</span><p class="hero__subtitle">Challenge</p></div>
     <div class="hero__word hero__word--b" aria-hidden="true">XELERATE</div>
 
     <div class="hero__collage" aria-hidden="true" data-hero-stack>
       <div class="hero__signature"><SnailMark /></div>
-      {tiles.map((tile) => <div class:list={['hero__tile', tile.cls]}><img src={tile.src} alt="" /></div>)}
+      {tiles.map((tile) => <div class:list={['hero__tile', tile.cls]}><EventPhoto src={tile.src} alt="" sizes="(max-width: 620px) 25vw, (max-width: 900px) 20vw, 160px" loading="eager" /></div>)}
     </div>
 
     <ul class="hero__list" aria-label="What the sprint is about">
@@ -46,11 +48,13 @@ const tiles = [
     </a>
   </div>
 
+  <div class="hero__mobile-facts"><p>AI hackathon for high school students</p><p>January 16, 2027 · Planned for Portland, Oregon</p><p>Venue TBA · Applications open</p><a href={cta.student.href}>View student application ↗</a></div>
   <a class="hero__scroll" href="#studio"><i></i><span>Scroll</span></a>
   <p class="visually-hidden">AIXelerate is a 10-hour AI summit for high school students.</p>
 </section>
 
 <style>
+  .hero__mobile-facts{ display:none; }
   .hero{ --pointer-x:50%; --pointer-y:50%; position:relative; min-height:100dvh; overflow:hidden; color:var(--brand-cream); background:var(--brand-gradient); isolation:isolate; }
   .hero::before{ content:''; position:absolute; inset:0; z-index:0; pointer-events:none; background:radial-gradient(circle 18rem at var(--pointer-x) var(--pointer-y),rgb(255 252 217 / .12),transparent 72%); transition:opacity .4s; }
   .hero__stage{ position:absolute; inset:0; min-height:100dvh; will-change:transform,opacity,filter; }
@@ -65,9 +69,9 @@ const tiles = [
   .hero__collage{ position:absolute; z-index:2; left:50%; top:49%; width:min(44vw,560px); height:min(59vh,600px); transform:translate(-50%,-50%) rotateX(0) rotateY(0); transform-style:preserve-3d; perspective:1000px; transition:transform 160ms linear; }
   .hero__signature{ position:absolute; inset:5% 2%; z-index:0; color:var(--brand-cream); opacity:.7; transform:translateZ(-60px) rotate(-8deg); filter:blur(.2px); }
   .hero__tile{ --mx:0px; --my:0px; --mr:0deg; --hover-z:0px; --z:0px; --r:0deg; position:absolute; width:24%; height:36%; overflow:hidden; border:2px solid rgb(255 252 217 / .75); border-radius:clamp(7px,1vw,14px); background:var(--ground-100); box-shadow:var(--lift-3); transform:translate3d(var(--mx),var(--my),calc(var(--z) + var(--hover-z))) rotate(calc(var(--r) + var(--mr))); transform-style:preserve-3d; backface-visibility:hidden; will-change:transform; transition:border-color .3s,box-shadow .4s; }
-  .hero__tile img{ width:100%; height:100%; object-fit:cover; filter:saturate(1) contrast(1.02); transition:transform .7s var(--e-entry),filter .45s var(--e-out); }
+  .hero__tile :global(img){ width:100%; height:100%; object-fit:cover; filter:saturate(1) contrast(1.02); transition:transform .7s var(--e-entry),filter .45s var(--e-out); }
   .hero__tile:hover{ --hover-z:38px; z-index:30; border-color:var(--signal-edge); box-shadow:var(--lift-3),0 0 0 1px var(--signal-edge); }
-  .hero__tile:hover img{ transform:scale(1.09); filter:saturate(1.08) contrast(1.02); }
+  .hero__tile:hover :global(img){ transform:scale(1.09); filter:saturate(1.08) contrast(1.02); }
   .t1{ --z:-35px; --r:-3deg; left:2%; top:16%; width:24%; height:40%; z-index:3; }
   .t2{ --z:15px; --r:2deg; left:19%; top:2%; width:24%; height:38%; z-index:6; }
   .t3{ --z:55px; --r:-1deg; left:40%; top:0; width:26%; height:42%; z-index:9; }
@@ -102,6 +106,11 @@ const tiles = [
     .hero__dock{ bottom:27%; }
   }
   @media (max-width:620px){
+    .hero{ min-height:max(860px, 100dvh); padding-bottom:150px; }
+    .hero__stage{ bottom:150px; min-height:710px; }
+    .hero__mobile-facts{ position:absolute; inset:auto 1rem 1rem; display:grid; gap:.35rem; color:var(--brand-ink); font-size:.8rem; line-height:1.5; }
+    .hero__mobile-facts a{ text-decoration:underline; min-height:44px; display:flex; align-items:center; font-weight:600; }
+    .hero__scroll{ display:none; }
     .hero__corners{ top:5.2rem; }
     .hero__word{ font-size:clamp(4.4rem,24vw,7rem); }
     .hero__word--a{ top:12%; }

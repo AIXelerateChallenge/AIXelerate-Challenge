@@ -39,18 +39,20 @@
 .stat__label{ color:var(--signal-100); font-family:var(--font-mono); font-size:var(--t-micro); text-transform:uppercase; }
 .stat__note{ max-width:24ch; color:var(--ink-400); font-family:var(--font-mono); font-size:var(--t-micro); }
 
-html.js .reveal{ opacity:0; transform:translateY(18px); filter:blur(4px); transition:opacity var(--d-slow) var(--e-entry),transform var(--d-slow) var(--e-entry),filter var(--d-base) var(--e-entry); }
-html.js .reveal.is-in{ opacity:1; transform:none; filter:none; }
-
+/* Content is readable before scripts load, and if motion initialization fails. */
+.reveal.is-in{ animation:reveal-in var(--d-slow) var(--e-entry) both; }
+@keyframes reveal-in{ from{ opacity:.25; transform:translateY(18px); } to{ opacity:1; transform:none; } }
 .line-mask{ display:block; overflow:hidden; padding-block:.08em; }
-html.js .line-inner{ display:block; transform:translateY(108%); filter:blur(6px); transition:transform var(--d-cine) var(--e-entry),filter var(--d-slow) var(--e-entry); }
-html.js [data-lines].is-revealed .line-inner{ transform:none; filter:none; }
+.line-inner{ display:block; }
+[data-lines].is-revealed .line-inner{ animation:headline-in var(--d-cine) var(--e-entry) both; }
+@keyframes headline-in{ from{ transform:translateY(108%); } to{ transform:none; } }
 
-.acc__panel{ display:grid; grid-template-rows:0fr; transition:grid-template-rows var(--d-base) var(--e-inout); }
+.acc__panel{ display:grid; grid-template-rows:1fr; transition:grid-template-rows var(--d-base) var(--e-inout); }
 .acc__panel > *{ overflow:hidden; }
+[data-accordion].is-enhanced [data-accordion-item]:not(.is-open) .acc__panel{ grid-template-rows:0fr; }
 [data-accordion-item].is-open .acc__panel{ grid-template-rows:1fr; }
 
 @media (prefers-reduced-motion:reduce){
-  html.js .reveal{ opacity:1; transform:none; filter:none; }
-  html.js .line-inner{ transform:none; filter:none; }
+  .reveal.is-in{ animation:none; opacity:1; transform:none; }
+  [data-lines].is-revealed .line-inner{ animation:none; transform:none; }
 }

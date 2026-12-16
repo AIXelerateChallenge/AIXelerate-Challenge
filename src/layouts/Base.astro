@@ -7,8 +7,8 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site.js';
 
-interface Props { title:string; description:string; transparentNav?:boolean }
-const { title, description, transparentNav = false } = Astro.props;
+interface Props { title:string; description:string; transparentNav?:boolean; image?:string; imageAlt?:string }
+const { title, description, transparentNav = false, image = '/images/optimized/july-2026-social.jpg', imageAlt = 'Students collaborating at the July 2026 AIXelerate Build Sprint' } = Astro.props;
 const pageTitle = title === site.name ? site.name : `${title} / ${site.name}`;
 // File builds expose .html paths during rendering; match public links and the sitemap.
 const canonicalPath = Astro.url.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
@@ -28,13 +28,13 @@ const canonical = new URL(canonicalPath, Astro.site ?? 'https://aixeleratechalle
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical.href} />
-  <meta property="og:image" content={new URL('/images/flyer-main.png', canonical).href} />
-  <meta property="og:image:alt" content="AIXelerate Challenge event flyer" />
+  <meta property="og:image" content={new URL(image, canonical).href} />
+  <meta property="og:image:alt" content={imageAlt} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={pageTitle} />
   <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content={new URL('/images/flyer-main.png', canonical).href} />
-  <meta name="twitter:image:alt" content="AIXelerate Challenge event flyer" />
+  <meta name="twitter:image" content={new URL(image, canonical).href} />
+  <meta name="twitter:image:alt" content={imageAlt} />
   <meta name="theme-color" content="#fffcd9" />
   <link rel="icon" href="/images/mark.svg" type="image/svg+xml" />
   <link rel="preload" href="/fonts/archivo-black-400.woff2" as="font" type="font/woff2" crossorigin />
@@ -50,6 +50,17 @@ const canonical = new URL(canonicalPath, Astro.site ?? 'https://aixeleratechalle
     logo:'https://aixeleratechallenge.org/images/mark.svg',
     description:'AI education and hands-on build experiences for high school students, with mentorship, teamwork, and responsible use of technology.',
     sponsor:{ '@type':'NGO', name:'The Hack Foundation (d.b.a. Hack Club)', identifier:'81-2908499' },
+  })} />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${canonical.href}#webpage`,
+    url: canonical.href,
+    name: pageTitle,
+    description,
+    about: { '@id': 'https://aixeleratechallenge.org/#organization' },
+    publisher: { '@id': 'https://aixeleratechallenge.org/#organization' },
+    primaryImageOfPage: { '@type': 'ImageObject', url: new URL(image, canonical).href, caption: imageAlt },
   })} />
   <slot name="head" />
 </head>

@@ -3,6 +3,7 @@ import { runInNewContext } from 'node:vm';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { checkBackend } from './check-backend.mjs';
+import { contactTopics } from '../src/data/forms.js';
 
 const source = readFileSync(new URL('./Code.gs', import.meta.url), 'utf8');
 function backend({ mailFails = false, sheetFails = false, configured = true, inEditor = false, openFails = false } = {}) {
@@ -43,7 +44,7 @@ function backend({ mailFails = false, sheetFails = false, configured = true, inE
 const contact = { formType: 'contact', name: 'Example Person', email: 'person@example.com', topic: 'Start a school club', schoolOrCity: 'Example School', message: 'Can we start a club?', website: '' };
 
 test('each contact pathway saves to Contact and notifies the requested inbox with reply-to', () => {
-  for (const topic of ['Join an online cohort', 'Start a school club', 'Host a hackathon', 'Sponsor a sprint', 'Talk with the team']) {
+  for (const topic of Object.values(contactTopics)) {
     const app = backend();
     const result = app.post({ ...contact, topic });
     assert.equal(result.ok, true);

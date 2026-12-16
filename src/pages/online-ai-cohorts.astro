@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHead from '../components/SectionHead.astro';
+import '../styles/learning.css';
+---
+
+<Base title="Online AI Cohorts for High School Students" description="Explore AIXelerate's planned online AI cohorts for high school students. Cohorts are in development; register interest and start with a beginner AI project.">
+  <PageHeader eyebrow="Online learning / In development" lines={['Learn AI online.', 'Build with <em>others</em>.']} lead="AIXelerate is developing guided online AI cohorts for high school students who cannot attend an in-person sprint. The planned format includes small teams, live mentor sessions, shared build hours, and a final demo. Launch dates and enrollment terms are not yet published." />
+  <section class="section" aria-labelledby="cohort-status">
+    <div class="shell shell--narrow">
+      <div class="learning-status"><strong>In development.</strong> Registering interest requests updates; it does not enroll you or reserve a place.</div>
+      <SectionHead index="01" eyebrow="What to expect" title="A program taking <em>shape</em>." id="cohort-status" />
+      <dl class="learning-facts">
+        <div><dt>Intended audience</dt><dd>High school students interested in learning AI through projects. Final eligibility and prerequisites will be published before enrollment opens.</dd></div>
+        <div><dt>Planned delivery</dt><dd>Online, with small teams, live mentor sessions, shared build hours, and a final project demo.</dd></div>
+        <div><dt>Dates and commitment</dt><dd>Launch date, duration, weekly commitment, live session times, and time zone are not yet published.</dd></div>
+        <div><dt>Cost and equipment</dt><dd>Tuition, financial support, software requirements, and any tool costs are not yet published.</dd></div>
+        <div><dt>Instructors and curriculum</dt><dd>The instructor roster and detailed curriculum are still to be announced.</dd></div>
+      </dl>
+      <div class="learning-actions"><a class="btn btn--signal" href="/contact?topic=cohort">Register interest</a><a class="btn btn--ghost" href="/learn-ai/first-ai-project">Try a starter project</a></div>
+    </div>
+  </section>
+  <section class="section learning-section" aria-labelledby="cohort-updates">
+    <div class="shell shell--narrow">
+      <SectionHead index="02" eyebrow="Your next step" title="Stay in the <em>loop</em>." id="cohort-updates" />
+      <div class="learning-copy">
+        <p>Use the <a href="/contact?topic=cohort">cohort interest contact form</a> to tell the team you would like updates. You can mention your experience level, time zone, and what you hope to build. Please leave private student records and other sensitive information out of your message.</p>
+        <p>When program details are ready, review the schedule, eligibility, cost, delivery format, and participation terms before deciding whether to apply.</p>
+        <h3>Can students outside Oregon take part?</h3>
+        <p>The online format is being developed for students who cannot attend in person. If you are in Washington, California, Idaho, Nevada, or elsewhere, you can ask about future participation. Regional eligibility and live session availability have not yet been confirmed.</p>
+        <h3>Is there a course I can start today?</h3>
+        <p>The cohort is not open for enrollment. You can start with our <a href="/learn-ai">AI learning roadmap</a> and <a href="/learn-ai/first-ai-project">self-guided first project</a>. These resources are separate from the planned cohort curriculum.</p>
+        <h3>Where can parents find safety information?</h3>
+        <p>Read the <a href="/safety">youth safety policy and its current notice about pending reporting contacts</a>. Online program supervision, communication, and consent details will need to be published before enrollment.</p>
+        <h3>What if I want an in-person event?</h3>
+        <p>See the <a href="/oregon-high-school-hackathon">January Build Sprint planned for Portland, Oregon</a>, or compare ways to get involved on the <a href="/student-opportunities">student opportunities page</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

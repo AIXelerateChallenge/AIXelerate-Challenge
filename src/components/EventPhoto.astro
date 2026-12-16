@@ -1,0 +1,29 @@
+---
+import dimensions from '../data/image-dimensions.json';
+
+interface Props {
+  src: string;
+  alt: string;
+  sizes?: string;
+  loading?: 'eager' | 'lazy';
+  class?: string;
+  style?: string;
+}
+const { src, alt, sizes = '(max-width: 620px) 100vw, 800px', loading = 'lazy', class: className, style } = Astro.props;
+const name = src.split('/').pop() ?? '';
+const info = dimensions[name as keyof typeof dimensions];
+const stem = name.replace(/\.jpg$/, '');
+const optimized = (width: number) => `/images/optimized/${stem}-${width}.jpg`;
+---
+<img
+  src={info ? optimized(960) : src}
+  srcset={info ? [480, 960, 1440].map((width) => `${optimized(width)} ${width}w`).join(', ') : undefined}
+  sizes={info ? sizes : undefined}
+  width={info?.width}
+  height={info?.height}
+  alt={alt}
+  loading={loading}
+  decoding="async"
+  class={className}
+  style={style}
+/>

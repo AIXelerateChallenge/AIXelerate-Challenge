@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import CTA from '../components/CTA.astro';
 import SnailMark from '../components/SnailMark.astro';
 import SectionHead from '../components/SectionHead.astro';
+import EventPhoto from '../components/EventPhoto.astro';
 import { stats } from '../data/site.js';
 
 const moves = [
@@ -35,8 +36,8 @@ const pathways = [
     type:'Coming next',
     title:'Online cohorts',
     body:'We are building guided online cohorts for students who cannot make it to an in-person sprint. Small teams, live mentor sessions, shared build hours, and a real demo at the end.',
-    action:'Join the interest list',
-    href:'/contact?topic=cohort',
+    action:'Explore online cohorts',
+    href:'/online-ai-cohorts',
     featured:true,
   },
   {
@@ -44,8 +45,8 @@ const pathways = [
     type:'At your school',
     title:'Start a club',
     body:'Bring AIXelerate to your campus as a student-led club. We will help shape the format, build rhythm, and connect your group to the wider community.',
-    action:'Start a school club',
-    href:'/contact?topic=club',
+    action:'Plan your AI club',
+    href:'/start-an-ai-club',
   },
   {
     n:'03',
@@ -65,7 +66,7 @@ const pathways = [
     <div class="shell shell--narrow">
       <SectionHead index="Next" eyebrow="January 16, 2027 / Planned for Portland, Oregon" title="AIXelerate January <em>Build Sprint</em>." id="next-sprint-title" />
       <p class="lead">A 10-hour AI hackathon for high school students, from first-time coders to experienced builders. Form a team, build a working prototype with mentor feedback, and present your project. Venue to be announced.</p>
-      <p><a class="btn btn--quiet" href="/oregon-high-school-hackathon">Oregon high school hackathon details & applications</a></p>
+      <p><a class="btn btn--quiet" href="/oregon-high-school-hackathon">Oregon hackathon details</a></p>
     </div>
   </section>
 
@@ -82,7 +83,7 @@ const pathways = [
         <div class="craft__wheel" data-craft-wheel aria-label="The five moves of an AIXelerate sprint">
           {moves.map((move, i) => (
             <article class="craft__row" data-craft-row={i}>
-              <img src={move.image} alt="" width="96" height="96" loading="lazy" />
+              <EventPhoto src={move.image} alt="" sizes="96px" />
               <div><h3>{move.title}</h3><span class="visually-hidden">{move.note}</span></div>
             </article>
           ))}
@@ -91,8 +92,8 @@ const pathways = [
       <dl class="craft__stats shell" aria-label="The people and support behind the sprint">
         <div class="craft__stat"><dt>Funding goal for the sprint</dt><dd>$5K<span>+</span></dd><p>Making the experience as affordable as possible.</p></div>
         <div class="craft__stat"><dt>Projected attendees</dt><dd><span>~</span>400</dd><p>For the January 2027 summit.</p></div>
-        <div class="craft__stat craft__stat--support"><dt>University support</dt><dd>University<br />of UP</dd><p>Supporting the January summit.</p></div>
-        <div class="craft__stat craft__stat--speakers"><dt>Coming to speak</dt><dd>Industry<br />professionals<span aria-hidden="true">↗</span></dd><p>Real experience. Fresh perspectives.</p></div>
+        <div class="craft__stat craft__stat--support"><dt>Planned location</dt><dd>Portland</dd><p>Oregon. Venue to be announced.</p></div>
+        <div class="craft__stat craft__stat--speakers"><dt>Experience needed</dt><dd>Start<br />here<span aria-hidden="true">↗</span></dd><p>Beginners can apply without a team.</p></div>
       </dl>
     </div>
   </section>
@@ -106,7 +107,7 @@ const pathways = [
       <div class="field__deck">
         {frames.map((frame, i) => (
           <article class:list={['field__card', { 'is-active': i === 0 }]} data-field-card={i}>
-            <img src={frame.image} alt={frame.caption} loading={i === 0 ? 'eager' : 'lazy'} style={`object-position:${frame.pos}`} />
+            <EventPhoto src={frame.image} alt={`July 2026 AIXelerate Build Sprint: ${frame.title.toLowerCase()}.`} sizes="(max-width: 820px) 100vw, 70vw" style={`object-position:${frame.pos}`} />
             <div class="field__shade"></div>
             <p class="field__number">{frame.n} / {String(frames.length).padStart(2, '0')}</p>
             <h3>{frame.title}</h3>
@@ -136,7 +137,7 @@ const pathways = [
     <div class="process__pin">
       <div class="process__head shell">
         <div><p>The 10 hours</p><h2 id="process-title">Four moves,<br />no theatre.</h2></div>
-        <p>All on Saturday, January 16, 2027. One day to meet, build, and share something real.</p>
+        <p>Planned for Saturday, January 16, 2027. Final schedule, end time, and time zone are to be confirmed. <a href="/oregon-high-school-hackathon">Check current event details</a>.</p>
       </div>
       <div class="process__viewport">
         <div class="process__track" data-process-track>
@@ -172,7 +173,7 @@ const pathways = [
         </article>
       ))}
     </div>
-    <p class="network__contact shell reveal">Looking for your first project? <a href="/student-opportunities">Explore AI and coding opportunities for high school students ↗</a></p>
+    <p class="network__contact shell reveal">Looking for your first project? <a href="/learn-ai">Start learning AI with a practical project ↗</a> or <a href="/student-opportunities">compare ways to take part</a>.</p>
   </section>
 
   <section class="proof section" aria-labelledby="proof-title">
@@ -180,7 +181,7 @@ const pathways = [
       <div><p>First sprint / July 2026</p><h2 id="proof-title">One month to fill a room.</h2></div>
       <p>Our first cohort brought students together to turn ideas into working projects, with mentors and a room full of people ready to build.</p>
     </div>
-    <div class="proof__image reveal"><img src="/images/aix2.jpg" alt="Students building together around tables at the first AIXelerate live event." loading="lazy" /></div>
+    <div class="proof__image reveal"><EventPhoto src="/images/aix2.jpg" alt="Students building together around tables at the July 2026 AIXelerate Build Sprint." sizes="100vw" /></div>
     <dl class="proof__stats shell">
       {stats.map((stat, i) => (
         <div class="proof__stat reveal" data-reveal-delay={i * 70}>
@@ -397,7 +398,7 @@ const pathways = [
   .craft__side--left{ color:var(--signal-300); }
   .craft__wheel{ width:100%; max-width:1440px; margin-inline:auto; padding-inline:var(--s-gutter); }
   .craft__row{ display:flex; align-items:center; justify-content:center; gap:clamp(.7rem,1.5vw,1.7rem); padding-block:.8rem; }
-  .craft__row img{ flex:none; width:clamp(48px,5.3vw,96px); aspect-ratio:1; height:auto; object-fit:cover; object-position:50% 42%; border-radius:15%; }
+  .craft__row :global(img){ flex:none; width:clamp(48px,5.3vw,96px); aspect-ratio:1; height:auto; object-fit:cover; object-position:50% 42%; border-radius:15%; }
   .craft__row > div{ min-width:0; }
   .craft__row h3{ color:var(--signal-300); font-size:clamp(1.25rem,5.7vw,7.2rem); font-weight:850; line-height:.98; letter-spacing:-.045em; text-transform:uppercase; }
   .craft__row:nth-child(3) h3{ color:var(--ink-100); }
@@ -452,7 +453,7 @@ const pathways = [
   .field__top::after{ right:0; }
   .field__deck{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:2rem; padding-inline:var(--s-gutter); }
   .field__card{ position:relative; aspect-ratio:1; overflow:hidden; border:1px solid var(--rule-loud); border-radius:var(--r-panel); background:var(--ground-100); isolation:isolate; }
-  .field__card img{ width:100%; height:100%; object-fit:cover; filter:saturate(1) contrast(1.02); }
+  .field__card :global(img){ width:100%; height:100%; object-fit:cover; filter:saturate(1) contrast(1.02); }
   .field__shade{ position:absolute; inset:0; background:linear-gradient(to top,oklch(5% 0 0 / .72),transparent 40%),linear-gradient(to bottom,oklch(5% 0 0 / .22),transparent 30%); }
   .field__number,.field__caption,.field__card h3{ position:absolute; color:var(--brand-white); font-family:var(--font-mono); font-size:clamp(.7rem,.85vw,.95rem); font-weight:400; }
   .field__number{ top:1.25rem; right:1.25rem; letter-spacing:.08em; }
@@ -545,7 +546,7 @@ const pathways = [
   .proof__head h2{ max-width:10ch; margin-top:.7rem; color:var(--ink-100); font-size:var(--t-h1); font-weight:850; line-height:1.04; letter-spacing:-.045em; }
   .proof__head > p{ max-width:42ch; }
   .proof__image{ width:calc(100% - var(--s-gutter) * 2); max-width:1440px; height:min(66vw,760px); margin:auto; overflow:hidden; border-radius:16px; }
-  .proof__image img{ width:100%; height:100%; object-fit:cover; object-position:center 65%; filter:saturate(1) contrast(1.02); }
+  .proof__image :global(img){ width:100%; height:100%; object-fit:cover; object-position:center 65%; filter:saturate(1) contrast(1.02); }
   .proof__stats{ display:grid; grid-template-columns:repeat(3,1fr); margin-top:3rem; }
   .proof__stat{ padding:1.2rem 1rem 0 0; border-top:1px solid var(--rule); transition:transform .55s var(--e-entry),border-color .35s var(--e-out); }
   .proof__stat:hover{ transform:translateY(-5px); border-color:var(--signal-edge); }

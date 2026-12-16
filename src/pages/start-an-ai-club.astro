@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+<Base title="Start an AI Club in High School" description="A practical starter guide for a high school AI club: find an adviser, plan beginner projects, evaluate results, and ask AIXelerate about support.">
+  <PageHeader eyebrow="At your school" lines={['Start small.', 'Build an <em>AI club</em>.']} lead="Bring students together to explore AI through practical projects. This starter guide helps you plan a first meeting, work responsibly, and find out what support your school needs." />
+  <section class="section"><div class="shell shell--narrow prose">
+    <h2>Start with your school</h2>
+    <p>Find a teacher or adult adviser, follow your school's club approval process, and agree on a meeting place and communication rules. Check tool age requirements, school account policies, accessibility, and any guardian consent before asking members to create accounts.</p>
+    <h2>A first meeting you can run</h2>
+    <ol><li><strong>Pick one small problem.</strong> Ask each member to name a repetitive task or confusing explanation. Choose a problem you can demonstrate without anyone's private information.</li><li><strong>Set a test.</strong> Write three examples of a useful answer and two cases where the tool should say it does not know.</li><li><strong>Build together.</strong> Try the <a href="/learn-ai/first-ai-project">first AI project guide</a>. Split roles across framing, building, testing, and presenting so beginners can contribute.</li><li><strong>Review the output.</strong> Check factual claims against sources. Record failures, data risks, and what you changed.</li><li><strong>Share a short demo.</strong> Explain the problem, show one success and one limitation, and decide what to improve next meeting.</li></ol>
+    <h2>Give every member a way in</h2>
+    <p>Begin with a shared demonstration before individual work. Offer reading, sketching, evaluation, and presentation roles as well as coding. Plan around equipment and internet access; confirm any API charges before using a service. Do not promise free credits or laptops until someone has approved that support.</p>
+    <h2>Make responsible building part of each meeting</h2>
+    <ul><li>Use invented examples or data you have permission to use.</li><li>Keep student names, grades, contact details, health information, and account credentials out of prompts and demos.</li><li>Check claims and explain uncertainty rather than treating generated text as evidence.</li><li>Credit sources and disclose where an AI tool contributed.</li><li>Ask permission before sharing student photos or work publicly.</li></ul>
+    <h2>Talk to AIXelerate about your club</h2>
+    <p>AIXelerate welcomes inquiries about school clubs. Tell us your school or community, adviser status, group needs, and the kind of project you want to build. The team can discuss the format and support available; submitting an inquiry does not establish a chapter, partnership, funded program, or mentor assignment.</p>
+    <p><a class="btn btn--signal" href="/contact?topic=club">Ask about club support</a></p>
+    <p><a href="/learn-ai">Use the AI learning guide</a> · <a href="/student-opportunities">Explore student opportunities</a> · <a href="/safety">Read the current safeguarding policy and contact notice</a></p>
+  </div></section>
+</Base>
+<style>
+  .prose h2{ margin-top:2.5rem; color:var(--ink-100); font-size:var(--t-h3); } .prose ul,.prose ol{ padding-left:1.4rem; } .prose li{ margin-block:1rem; } .prose a{ text-underline-offset:.2em; }
+</style>

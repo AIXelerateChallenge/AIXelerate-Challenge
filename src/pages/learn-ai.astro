@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHead from '../components/SectionHead.astro';
+import '../styles/learning.css';
+---
+
+<Base title="Learn AI in High School: A Beginner Roadmap" description="Start learning AI through a small project, clear tests, and a demo. AIXelerate's beginner roadmap connects self-guided learning, build sprints, and future online cohorts.">
+  <PageHeader eyebrow="AI learning initiative / Start here" lines={['Learn AI by', 'making it <em>useful</em>.']} lead="You can start learning AI in high school with one small problem and a way to test your solution. This roadmap moves from understanding a tool's limits to building a prototype, checking its mistakes, and explaining what you made." />
+  <section class="section" aria-labelledby="roadmap">
+    <div class="shell shell--narrow">
+      <SectionHead index="01" eyebrow="Beginner roadmap" title="Start small. Learn from the <em>errors</em>." id="roadmap" />
+      <div class="learning-copy">
+        <ol>
+          <li><strong>Understand the tool.</strong> AI-generated answers can be useful and still contain mistakes. Treat an output as something to check, not as evidence that a claim is true.</li>
+          <li><strong>Choose a narrow problem.</strong> Pick something you can demonstrate: sorting fictional club messages, turning your own notes into practice questions, or organizing a public reading list.</li>
+          <li><strong>Build a small prototype.</strong> Write down what information goes in, what should come out, and what a good result looks like. You can begin with instructions in a browser tool before writing code.</li>
+          <li><strong>Test ordinary and difficult examples.</strong> Keep some examples out of your initial design. Record errors, including cases where the tool should say it does not know.</li>
+          <li><strong>Check privacy and impact.</strong> Use fictional or public information you have permission to use. Ask who could be affected if the result is wrong.</li>
+          <li><strong>Show your work.</strong> Present the problem, a working example, your tests, and an honest limitation. Explain what you changed after testing.</li>
+        </ol>
+        <div class="learning-actions"><a class="btn btn--signal" href="/learn-ai/first-ai-project">Build your first AI project</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section learning-section" aria-labelledby="learning-paths">
+    <div class="shell shell--narrow">
+      <SectionHead index="02" eyebrow="Choose your next step" title="A way to keep <em>building</em>." id="learning-paths" />
+      <div class="learning-copy">
+        <h3>Learn independently</h3>
+        <p>Our <a href="/learn-ai/first-ai-project">first AI project lesson</a> walks through a fictional message-sorting assistant. It includes example inputs, a reusable instruction, a test set, and a demo checklist. No coding or paid tool is required; optional AI tools have their own access and age requirements.</p>
+        <h3>Join an in-person build sprint</h3>
+        <p>AIXelerate's <a href="/oregon-high-school-hackathon">January Build Sprint</a> is planned for Portland, Oregon, on January 16, 2027. Beginners can apply without a pre-formed team. Check the event page for the current venue and entry-cost status.</p>
+        <h3>Follow the planned online cohorts</h3>
+        <p><a href="/online-ai-cohorts">Guided online cohorts are in development</a>. Launch dates, costs, curriculum, and enrollment terms are not yet published. You can register interest for updates.</p>
+        <h3>Build with a school club</h3>
+        <p>Try the lesson together, compare your test results, and discuss what each version gets wrong. To explore bringing AIXelerate to your school, <a href="/contact?topic=club">ask about starting a club</a>.</p>
+        <h3>Do I need to learn Python first?</h3>
+        <p>You can begin framing problems and evaluating outputs without code. As your project grows, learning programming can help you connect tools, automate tests, and understand the systems you build.</p>
+        <p><a href="/student-opportunities">Explore all student opportunities</a>, <a href="/events">see the previous build sprint</a>, or <a href="/mission">read our approach to responsible AI learning</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

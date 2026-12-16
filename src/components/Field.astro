@@ -48,7 +48,7 @@ const group = f.type === 'radio' || f.type === 'checkbox';
       ) : f.type === 'select' ? (
         <select id={id} name={f.name} required={f.required} aria-describedby={errId}>
           <option value="" disabled selected>Select one</option>
-          {f.options.map((o: string) => <option value={o}>{o}</option>)}
+          {f.options.map((o: string) => <option value={o}>{f.optionLabels?.[o] ?? o}</option>)}
         </select>
       ) : (
         <input

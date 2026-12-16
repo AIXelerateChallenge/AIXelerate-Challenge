@@ -8,18 +8,18 @@ import { site } from '../data/site.js';
 const fields = [
   { type:'text', name:'name', label:'Your name', required:true, half:true },
   { type:'email', name:'email', label:'Email', required:true, half:true },
-  { type:'select', name:'topic', label:'How would you like to get involved?', required:true, options:Object.values(contactTopics) },
+  { type:'select', name:'topic', label:'How would you like to get involved?', required:true, options:Object.values(contactTopics), optionLabels:{ [contactTopics.cohort]:'Register online cohort interest' } },
   { type:'text', name:'schoolOrCity', label:'School, organisation, or city', optional:true },
   { type:'textarea', name:'message', label:'Tell us a little more', placeholder:'Share your idea or question. A few sentences is plenty.', required:true },
 ];
 ---
 
-<Base title="Contact" description="Join an online cohort, start a school club, host an AIXelerate event, or talk with our team.">
-  <PageHeader eyebrow="Get in touch" lines={['Your next idea', 'starts <em>here</em>.']} lead="Tell us what you have in mind. Whether you want to join online, start a club, host an event, or ask a question, this is the place." />
+<Base title="Contact" description="Register interest in future online AI cohorts, ask about a school club or local hackathon, or contact the AIXelerate team.">
+  <PageHeader eyebrow="Get in touch" lines={['Your next idea', 'starts <em>here</em>.']} lead="Register interest in future online cohorts, ask about starting a club or hosting an event, or send the team a question." />
   <section class="section contact" aria-labelledby="contact-title">
     <div class="shell shell--narrow">
       <h2 id="contact-title">Talk with the team</h2>
-      <p class="contact__intro">Messages go to Vishakh at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <p class="contact__intro">Messages go to Vishakh at <a href={`mailto:${site.email}`}>{site.email}</a>. Online cohorts are in development; a cohort inquiry registers interest in updates. It does not enroll you in a running program. <a href="/online-ai-cohorts">Read the current cohort plans</a>.</p>
       <form id="contact-form" novalidate>
         <div class="contact__fields">
           {fields.map((field) => <Field field={field} idPrefix="contact" />)}

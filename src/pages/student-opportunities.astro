@@ -15,9 +15,20 @@ import CTA from '../components/CTA.astro';
     lead="Explore AI and coding opportunities for high school students, from a one-day build sprint to starting a club at your school. You can begin without prior AI or coding experience."
   />
 
+  <section class="section" aria-labelledby="choose-title"><div class="shell">
+    <SectionHead index="01" eyebrow="Choose your route" title="One idea. Different ways to <em>begin</em>." id="choose-title" />
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Participation options">
+      <table><caption>Current AIXelerate participation options</caption><thead><tr><th scope="col">Opportunity</th><th scope="col">Status &amp; location</th><th scope="col">What to expect</th><th scope="col">Next step</th></tr></thead><tbody>
+        <tr><th scope="row">January Build Sprint</th><td>Applications open · Planned for Portland, January 16, 2027</td><td>High school AI projects, team formation, mentor feedback and demos. Venue, cost and final schedule TBA.</td><td><a href="/oregon-high-school-hackathon">Read event details</a></td></tr>
+        <tr><th scope="row">Online cohorts</th><td>In development · Online</td><td>Planned guided team projects and mentor sessions. Dates, cost and eligibility not yet published.</td><td><a href="/online-ai-cohorts">Explore plans and register interest</a></td></tr>
+        <tr><th scope="row">AI learning guide</th><td>Available now · On this website</td><td>Independent reading and a beginner project with an evaluation checklist.</td><td><a href="/learn-ai">Start learning</a></td></tr>
+        <tr><th scope="row">School club</th><td>Starter guide available · Support by inquiry</td><td>A practical meeting plan; ask the team what support is available for your school.</td><td><a href="/start-an-ai-club">Plan a club</a></td></tr>
+      </tbody></table>
+    </div>
+  </div></section>
   <section class="section" aria-labelledby="hackathons-title">
     <div class="shell shell--narrow">
-      <SectionHead index="01" eyebrow="Hackathons" title="High school hackathons near <em>Washington & Oregon</em>." id="hackathons-title" />
+      <SectionHead index="02" eyebrow="Hackathons" title="High school hackathons near <em>Washington & Oregon</em>." id="hackathons-title" />
       <div class="prose">
         <p>If you are searching for a hackathon for high schoolers in Washington or Oregon, start by checking the event location, eligibility, cost, and schedule. AIXelerate's next AI summit is scheduled for Saturday, January 16, 2027, with a build session, mentor feedback, judging, and project demos.</p>
         <p>The January Build Sprint is planned for Portland, Oregon. Venue to be announced. Students searching in Washington or Oregon can <a href="/contact">contact the team for location updates</a>.</p>
@@ -28,7 +39,7 @@ import CTA from '../components/CTA.astro';
 
   <section class="section section--rule" aria-labelledby="learn-title">
     <div class="shell shell--narrow">
-      <SectionHead index="02" eyebrow="AI learning" title="An organization helping students <em>learn AI</em>." id="learn-title" />
+      <SectionHead index="03" eyebrow="AI learning" title="An organization helping students <em>learn AI</em>." id="learn-title" />
       <div class="prose">
         <p>AIXelerate Challenge is a volunteer-run organization helping high school students learn through hands-on AI projects. Students work with a team to identify a problem, build a prototype, test its impact, and explain what they made.</p>
         <p>Beginners and experienced coders can take part. Mentors help teams think through engineering, product design, and responsible AI, including privacy, fairness, and safety.</p>
@@ -39,23 +50,23 @@ import CTA from '../components/CTA.astro';
 
   <section class="section section--rule" aria-labelledby="coding-title">
     <div class="shell shell--narrow">
-      <SectionHead index="03" eyebrow="Ways to get involved" title="Coding opportunities for <em>high schoolers</em>." id="coding-title" />
+      <SectionHead index="04" eyebrow="Ways to get involved" title="Coding opportunities for <em>high schoolers</em>." id="coding-title" />
       <div class="prose">
         <h3>Join a build sprint</h3>
         <p>Build a working AI prototype with peers, get mentor feedback, and practice presenting your project. <a href="/apply?role=student">Apply as a student for the next sprint</a>. Entry details will be shared with applicants; check costs before committing.</p>
         <h3>Start a school club</h3>
-        <p>Bring students together to code and build AI projects at your school. <a href="/contact?topic=club">Ask about starting an AIXelerate club</a> and getting help with the format and build rhythm.</p>
+        <p>Bring students together to code and build AI projects at your school. <a href="/start-an-ai-club">Ask about starting an AIXelerate club</a> and getting help with the format and build rhythm.</p>
         <h3>Help host a local hackathon</h3>
         <p>Interested in bringing a build sprint to your community? <a href="/contact?topic=host">Contact AIXelerate about hosting</a> with its playbook and support.</p>
         <h3>Register interest in online learning</h3>
-        <p>Guided online cohorts are in development for students who cannot attend in person. <a href="/contact?topic=cohort">Join the online cohort interest list</a> for updates on when they launch.</p>
+        <p>Guided online cohorts are in development for students who cannot attend in person. <a href="/online-ai-cohorts">Join the online cohort interest list</a> for updates on when they launch.</p>
       </div>
     </div>
   </section>
 
   <section class="section section--rule" aria-labelledby="faq-title">
     <div class="shell shell--narrow">
-      <SectionHead index="04" eyebrow="Frequently asked questions" title="Find the right <em>student opportunity</em>." id="faq-title" />
+      <SectionHead index="05" eyebrow="Frequently asked questions" title="Find the right <em>student opportunity</em>." id="faq-title" />
       <div class="prose">
         <h3>How do I choose a high school hackathon in Oregon or the Pacific Northwest?</h3>
         <p>Compare the confirmed venue, student eligibility, entry costs, beginner support, and schedule. Look for published information about mentors, judging, and youth safety. AIXelerate offers AI build experiences for high school students; confirm its next event location before deciding whether it fits your travel plans.</p>
@@ -64,15 +75,23 @@ import CTA from '../components/CTA.astro';
         <h3>How does AIXelerate help students learn AI?</h3>
         <p>Students work with peers and mentors to frame a problem, build a prototype, test its impact, and present a demo. Responsible AI topics include privacy, fairness, and safety.</p>
         <h3>Can I learn online instead of attending in person?</h3>
-        <p>Online cohorts are in development. You can <a href="/contact?topic=cohort">register interest in future online cohorts</a>; no launch date is currently published.</p>
+        <p>Online cohorts are in development. You can <a href="/online-ai-cohorts">register interest in future online cohorts</a>; no launch date is currently published.</p>
       </div>
     </div>
   </section>
 
+  <section class="section section--rule" aria-labelledby="regions-title"><div class="shell shell--narrow prose">
+    <SectionHead index="06" eyebrow="Regional participation" title="Learning AI in Oregon and <em>neighboring states</em>." id="regions-title" />
+    <h3>Oregon</h3><p>The January Build Sprint is planned for Portland. Check the <a href="/oregon-high-school-hackathon">current event facts</a> before applying or traveling.</p>
+    <h3 id="washington">Washington and Vancouver, WA</h3><p>Portland may be within reach for some southwest Washington students, but it remains an Oregon event. Out-of-state eligibility and the final venue need confirmation. <a href="/contact">Ask the organizers</a> before arranging travel; no Seattle or Washington event is announced here.</p>
+    <h3>California, Idaho and Nevada</h3><p>Our <a href="/learn-ai">online learning guide</a> is available to read wherever you are. Guided cohorts remain in development; admission regions and session times have not been announced. <a href="/online-ai-cohorts">Register interest in online learning</a> without assuming a place or launch date.</p>
+    <p><a href="/pacific-northwest-high-school-hackathons">Compare Oregon and Washington hackathon options</a>. Look for current dates, residency rules, beginner support, and costs on each organizer's site.</p>
+  </div></section>
   <CTA />
 </Base>
 
 <style>
   .section--rule{ border-block-start:1px solid var(--rule-faint); }
+  .table-scroll{ overflow-x:auto; } table{ width:100%; min-width:42rem; border-collapse:collapse; text-align:left; } caption{ text-align:left; margin-bottom:1rem; } th,td{ padding:1rem; border-bottom:1px solid var(--rule-faint); vertical-align:top; } thead{ background:var(--ground-100); }
   .prose h3{ margin-block-start:var(--s-6); color:var(--ink-100); font-family:var(--font-display); font-size:var(--t-h3); }
 </style>

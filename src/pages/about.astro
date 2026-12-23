@@ -44,7 +44,7 @@ const faqs = [
   },
   {
     q: 'What does it cost?',
-    a: 'We are working to make the January summit as affordable as possible. Our $5,000+ funding goal will help cover the experience; we will share entry details with applicants.',
+    a: 'We are working to make the March summit as affordable as possible. Our $5,000+ funding goal will help cover the experience; we will share entry details with applicants.',
   },
   {
     q: 'Who owns what we build?',
@@ -61,10 +61,19 @@ const faqs = [
   title="Student AI Learning Organization"
   description="Meet AIXelerate Challenge, a volunteer-run organization helping high school students learn AI and coding through projects, mentorship, and build sprints."
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  })} />
   <PageHeader
     eyebrow="About"
-    lines={['Built so cost never', 'decides who gets to <em>try</em>.']}
-    lead="AIXelerate is run by a small volunteer team, working toward a $5,000+ funding goal, and held to the same standard we ask of the students: say what you are doing, and say what it costs."
+    lines={['About AIXelerate:', 'student AI <em>learning</em>.']}
+    lead="Built so cost never decides who gets to try. AIXelerate is run by a small volunteer team, working toward a $5,000+ funding goal, and held to the same standard we ask of the students: say what you are doing, and say what it costs."
   />
 
   <!-- ================= Principles ================= -->

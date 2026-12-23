@@ -5,36 +5,36 @@ import SectionHead from '../components/SectionHead.astro';
 import CTA from '../components/CTA.astro';
 ---
 
-<Base title="Oregon High School AI Hackathon" description="AIXelerate January Build Sprint: a high school AI hackathon planned for Portland, Oregon, on January 16, 2027. Beginners welcome. Venue to be announced.">
+<Base title="Oregon High School AI Hackathon" description="AIXelerate March Build Sprint: a high school AI hackathon at the University of Portland in Portland, Oregon, on March 20, 2027. Beginners welcome.">
   <script slot="head" type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://aixeleratechallenge.org/' },
       { '@type': 'ListItem', position: 2, name: 'Events', item: 'https://aixeleratechallenge.org/events' },
-      { '@type': 'ListItem', position: 3, name: 'AIXelerate January Build Sprint', item: 'https://aixeleratechallenge.org/oregon-high-school-hackathon' },
+      { '@type': 'ListItem', position: 3, name: 'AIXelerate March Build Sprint', item: 'https://aixeleratechallenge.org/oregon-high-school-hackathon' },
     ],
   })} />
   <PageHeader
-    eyebrow="AIXelerate January Build Sprint / January 16, 2027"
+    eyebrow="AIXelerate March Build Sprint / March 20, 2027"
     lines={['Oregon high school', 'AI <em>hackathon</em>.']}
-    lead="The AIXelerate January Build Sprint is planned as a 10-hour AI hackathon for high school students, planned for Portland, Oregon, on Saturday, January 16, 2027. Also called AIXelerate Summit 2027, the event welcomes beginners and experienced coders. Applications are open. Venue to be announced."
+    lead="A one-day AI hackathon for high school students in Portland, Oregon, on Saturday, March 20, 2027. Some of our materials call it AIXelerate Summit 2027; it's the same event. First-timers and experienced coders are both welcome, and applications are open now."
   />
 
   <section class="section" aria-labelledby="details-title">
     <div class="shell shell--narrow">
-      <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/events">Events</a> / <span aria-current="page">January Build Sprint</span></nav>
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/events">Events</a> / <span aria-current="page">March Build Sprint</span></nav>
       <SectionHead index="01" eyebrow="At a glance" title="Your next <em>build day</em>." id="details-title" />
       <dl class="details">
-        <div><dt>Date</dt><dd><time datetime="2027-01-16">Saturday, January 16, 2027</time></dd></div>
+        <div><dt>Date</dt><dd><time datetime="2027-03-20">Saturday, March 20, 2027</time></dd></div>
         <div><dt>Who can apply</dt><dd>High school students, including beginners with no prior AI or coding background.</dd></div>
         <div><dt>Format</dt><dd>A planned 10-hour summit with team building, AI project development, mentor feedback, judging, and demos.</dd></div>
-        <div><dt>Planned location</dt><dd>Portland, Oregon. Venue to be announced. <a href="/contact">Contact the team for location updates</a>.</dd></div>
+        <div><dt>Location</dt><dd>University of Portland, Waldschmidt Hall, 5000 N Willamette Blvd, Portland, OR 97203</dd></div>
         <div><dt>Entry cost</dt><dd>Entry details will be shared with applicants. The team is fundraising to make the experience as affordable as possible.</dd></div>
-        <div><dt>Registration</dt><dd><a href="/apply?role=student">Student applications are open</a>. Professionals can <a href="/apply?role=mentor">apply to mentor a team</a>.</dd></div>
-        <div><dt>Application deadline</dt><dd>A closing date has not yet been published. <a href="/contact">Ask the team before making plans</a>.</dd></div>
-        <div><dt>Out-of-state students</dt><dd>Regional participation rules have not yet been published. Students in Washington, California, Idaho, or Nevada should confirm eligibility before arranging travel.</dd></div>
-        <div><dt>Online attendance</dt><dd>This page describes an in-person event. <a href="/online-ai-cohorts">Online cohorts are separately in development</a>; registration of interest does not reserve an event place.</dd></div>
+        <div><dt>Registration</dt><dd><a href="/apply?role=student">Student applications are open</a>. Then <a href="https://aixelerate-build-sprint-2027.devpost.com/">register on Devpost</a> so your team can submit its project on the day. Professionals can <a href="/apply?role=mentor">apply to mentor a team</a>.</dd></div>
+        <div><dt>Application deadline</dt><dd>We haven't set a closing date yet. Applying early is the safe bet.</dd></div>
+        <div><dt>Out-of-state students</dt><dd>We haven't finalized rules for students from outside Oregon. If you'd be traveling in, <a href="/contact">check with us</a> before you book anything.</dd></div>
+        <div><dt>Online attendance</dt><dd>This page describes an in-person event. If you can't come in person, our <a href="/online-ai-cohorts">online cohorts</a> are planned to start in March or April 2027.</dd></div>
       </dl>
       <p><a class="btn btn--signal" href="/apply?role=student">Apply as a student</a></p>
     </div>
@@ -49,7 +49,7 @@ import CTA from '../components/CTA.astro';
         <div><dt>4 PM</dt><dd>Judging: demonstrate the project and explain the problem, impact, and trade-offs.</dd></div>
         <div><dt>6:20 PM</dt><dd>Awards ceremony and community celebration.</dd></div>
       </dl>
-      <p class="note">These are the currently published planning times. The final end time and time zone have not yet been published; the schedule does not yet establish the planned ten-hour duration. Confirm the final schedule before making travel plans.</p>
+      <p class="note">These times could still move a little. We'll post the final schedule on this page before the event.</p>
     </div>
   </section>
 
@@ -59,18 +59,18 @@ import CTA from '../components/CTA.astro';
       <div class="prose">
         <h3>Do I need coding experience or a team?</h3>
         <p>No prior AI or coding background is required. You can apply without a team; team formation is part of the summit.</p>
-        <h3>Is this an AI hackathon near Portland, Oregon?</h3>
-        <p>Yes, the January Build Sprint is planned for Portland, Oregon. The final venue is to be announced. Students in Oregon, Washington, and the wider Pacific Northwest can <a href="/contact">contact the team for location updates</a>.</p>
-        <h3>What will I build at the January Build Sprint?</h3>
+        <h3>Where exactly is it?</h3>
+        <p>Waldschmidt Hall at the University of Portland, 5000 N Willamette Blvd, Portland, OR 97203.</p>
+        <h3>What will I build at the March Build Sprint?</h3>
         <p>Work with a team to identify a real problem, build an AI-powered prototype, test its impact, and present a demo. Mentor feedback covers engineering, design, privacy, fairness, and safety.</p>
         <h3>What are the prizes, and who are the judges?</h3>
         <p>Prize categories, award amounts, and the names of mentors and judges are not yet published on this site. The $5,000+ fundraising goal is a funding target for the experience, not an announced prize pool.</p>
         <h3>What happened at the previous event?</h3>
-        <p><a href="/events">Read the July 2026 Build Sprint recap and view event photos</a>. That event's participation figures and student AI credits describe the past sprint; they are not promises for the January summit.</p>
+        <p>Our first sprint ran in July 2026 with more than 80 sign-ups. <a href="/events">Read the recap and see the photos</a>. (The $50 AI credit each student got in July was specific to that event; we'll say what's on offer in March once it's confirmed.)</p>
         <h3>Where can parents review safety information?</h3>
         <p><a href="/safety">Read the youth safety and safeguarding policy</a>, including its current notice about pending reporting contact details.</p>
       </div>
-      <p class="note">Planning reference: <a href="https://www.sponsormyevent.com/aixelerate-summit-2027-portland">AIXelerate Summit 2027 sponsor listing</a>. The listing describes venue discussions; a final venue has not been announced here.</p>
+      <p class="note">Planning reference: <a href="https://www.sponsormyevent.com/aixelerate-summit-2027-portland">AIXelerate Summit 2027 sponsor listing</a>. The confirmed venue is the University of Portland.</p>
     </div>
   </section>
   <section class="section section--rule"><div class="shell shell--narrow prose"><h2>Start building before the sprint</h2><p><a href="/learn-ai/first-ai-project">Try a beginner AI project</a>, <a href="/pacific-northwest-high-school-hackathons">compare Pacific Northwest opportunities</a>, or <a href="/student-opportunities">choose another way to take part</a>.</p></div></section>

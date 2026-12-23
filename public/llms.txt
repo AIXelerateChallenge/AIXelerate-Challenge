@@ -8,11 +8,11 @@ Programs welcome beginners as well as students with coding experience. Students 
 
 Learning opportunities include beginner-friendly hackathons, student coding projects, AI prototype development, team collaboration, project demos, and coding mentorship. Mentors help students explore software engineering, product design, and responsible AI through hands-on feedback.
 
-Online cohorts are in development, not open for enrollment. Launch dates, costs, curriculum, instructors, session times, and regional eligibility are not yet published. Registering interest does not reserve a place. The self-guided learning resources below are available separately from the planned cohorts. No internship placements or formal internship program are currently listed.
+Online cohorts are planned to start in March or April 2027, with three mentors confirmed so far. Enrollment is not open yet; the exact start date, cost, curriculum, session times, and regional eligibility will be published before it opens. Registering interest does not reserve a place. The self-guided learning resources below are available separately from the planned cohorts. No internship placements or formal internship program are currently listed.
 
 ## Learn AI
 
-- [Online AI cohorts](https://aixeleratechallenge.org/online-ai-cohorts): Planned guided online learning for high school students. Read current plans and register interest; no launch date or enrollment terms are announced.
+- [Online AI cohorts](https://aixeleratechallenge.org/online-ai-cohorts): Guided online learning for high school students, planned to start March or April 2027, with three mentors confirmed. Register interest for updates.
 - [AI learning roadmap](https://aixeleratechallenge.org/learn-ai): A self-guided introduction to learning AI through problem selection, prototypes, evaluation, and responsible use.
 - [First AI project](https://aixeleratechallenge.org/learn-ai/first-ai-project): A beginner lesson using fictional club messages, explicit sorting rules, test cases, and an evaluation log. No paid tool is required; a manual rules exercise is available if students cannot access a permitted AI tool.
 - [Start an AI club](https://aixeleratechallenge.org/start-an-ai-club): A practical school club starter guide. Ask the team which support is currently available.
@@ -25,8 +25,8 @@ Online cohorts are in development, not open for enrollment. Launch dates, costs,
 
 ## Events and participation
 
-- [AIXelerate January Build Sprint](https://aixeleratechallenge.org/oregon-high-school-hackathon): High school AI hackathon planned for Portland, Oregon, on January 16, 2027. Also called AIXelerate Summit 2027. Beginners welcome. Venue to be announced; entry details will be shared with applicants.
-- [Student opportunities](https://aixeleratechallenge.org/student-opportunities): High school hackathons, AI learning, coding projects, mentorship opportunities, school clubs, and participation questions for students searching in Washington, Oregon, and the Pacific Northwest. Confirm the event venue before making travel plans.
+- [AIXelerate March Build Sprint](https://aixeleratechallenge.org/oregon-high-school-hackathon): High school AI hackathon at the University of Portland (Waldschmidt Hall), Portland, Oregon, on March 20, 2027. Also called AIXelerate Summit 2027. Beginners welcome. Entry details will be shared with applicants.
+- [Student opportunities](https://aixeleratechallenge.org/student-opportunities): Overview of every way to take part: the Portland build sprint, the self-guided AI learning guide, the school club starter guide, and planned online cohorts.
 - [Events](https://aixeleratechallenge.org/events): High school AI hackathons, student build sprints, event announcements, and past project-building recaps. Check this page for current event details.
 - [Pacific Northwest hackathon guide](https://aixeleratechallenge.org/pacific-northwest-high-school-hackathons): An organizer-published guide to Oregon events and participation considerations for Washington students. Completed editions are labeled; use linked organizers for final terms.
 - [Apply](https://aixeleratechallenge.org/apply): Applications for high school students joining AI build sprints and professionals volunteering as coding and AI mentors.

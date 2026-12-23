@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<Base title="Page not found" description="This page doesn't exist. Find AIXelerate's high school AI hackathons, learning guides, and student opportunities instead.">
+  <meta slot="head" name="robots" content="noindex" />
+  <!-- GitHub Pages can't redirect server-side, and pages build as /about.html, so
+       /about/ 404s. Send trailing-slash URLs to the clean path; if that page is
+       also missing, the visitor lands back here without a slash and stops. -->
+  <script slot="head" is:inline>
+    (function () {
+      var p = location.pathname;
+      if (p.length > 1 && p.slice(-1) === '/') {
+        location.replace(p.replace(/\/+$/, '') + location.search + location.hash);
+      }
+    })();
+  </script>
+  <PageHeader
+    eyebrow="404"
+    lines={['Page not', '<em>found</em>.']}
+    lead="That link doesn't go anywhere. Try the January Build Sprint, the AI learning roadmap, or the full list of student opportunities."
+  />
+  <section class="section"><div class="shell shell--narrow prose">
+    <p><a href="/oregon-high-school-hackathon">Oregon January Build Sprint</a> · <a href="/learn-ai">Learn AI in high school</a> · <a href="/student-opportunities">Student opportunities</a> · <a href="/">Home</a></p>
+  </div></section>
+</Base>
